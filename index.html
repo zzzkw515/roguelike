@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>地牢六影：复古肉鸽 Demo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Retro Roguelike Demo</p>
+        <h1>地牢六影</h1>
+        <p class="summary">十个职业、主动技能、职业闪避/格挡、114 件装备、10 个差异化 Boss、精灵图角色、本地最高分与解锁记录。纯前端实现，打开页面即可游玩。</p>
+      </div>
+      <div class="controls">
+        <span>移动：WASD / 方向键</span>
+        <span>攻击：空格 / 鼠标左键</span>
+        <span>技能：E</span>
+        <span>闪避 / 格挡：Shift</span>
+        <span>暂停：P</span>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <aside class="panel left-panel">
+        <h2>选择角色</h2>
+        <div id="heroList" class="hero-list"></div>
+        <button id="startBtn" class="primary">开始闯关</button>
+        <button id="restartBtn">重新开始</button>
+      </aside>
+
+      <section class="stage-wrap">
+        <canvas id="game" width="960" height="640" aria-label="地牢六影游戏画面"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="modal">
+            <h2 id="overlayTitle">地牢六影</h2>
+            <p id="overlayText">选择角色后开始闯关。每清空一关会获得升级，越往后敌人越强。</p>
+            <button id="overlayBtn" class="primary">开始游戏</button>
+          </div>
+        </div>
+        <div class="touch-controls" aria-label="移动端触控按钮">
+          <div class="touch-pad">
+            <button class="touch-btn touch-up" data-touch-key="KeyW" aria-label="向上">▲</button>
+            <button class="touch-btn touch-left" data-touch-key="KeyA" aria-label="向左">◀</button>
+            <button class="touch-btn touch-down" data-touch-key="KeyS" aria-label="向下">▼</button>
+            <button class="touch-btn touch-right" data-touch-key="KeyD" aria-label="向右">▶</button>
+          </div>
+          <div class="touch-actions">
+            <button class="touch-btn action attack" data-touch-action="attack">攻</button>
+            <button class="touch-btn action skill" data-touch-action="skill">技</button>
+            <button class="touch-btn action guard" data-touch-action="guard">闪/挡</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>状态</h2>
+        <div id="stats" class="stats"></div>
+        <h2>升级选项</h2>
+        <div id="upgradeList" class="upgrade-list"></div>
+        <h2>房间选择</h2>
+        <div id="roomList" class="upgrade-list"></div>
+        <h2>装备与被动</h2>
+        <div id="itemList" class="upgrade-list"></div>
+        <h2>玩法设计</h2>
+        <p class="small">每关清理所有怪物后选择升级与下一房间。普通、精英、事件、宝藏和 Boss 房会带来不同风险与奖励。</p>
+      </aside>
+    </section>
+
+    <section class="docs">
+      <article>
+        <h2>核心代码结构</h2>
+        <ul>
+          <li><code>game.js</code>：主循环、输入、实体、战斗、升级、房间分支、随机事件、装备掉落、Boss 与本地存储。</li>
+          <li><code>assets/hero-sprites.svg</code>：十个职业的精灵图资源。</li>
+          <li><code>style.css</code>：复古像素风界面、面板、按钮与游戏容器样式。</li>
+          <li><code>README.md</code>：玩法设计、角色设定、素材方案与扩展建议。</li>
+        </ul>
+      </article>
+      <article>
+        <h2>基础素材方案</h2>
+        <p>Demo 使用精灵图绘制职业角色，并用 Canvas 绘制 Boss、弹幕、地面范围技、冲刺轨迹、掉落光效和战斗特效。</p>
+      </article>
+    </section>
+  </main>
+  <script src="./game.js"></script>
+</body>
+</html>
